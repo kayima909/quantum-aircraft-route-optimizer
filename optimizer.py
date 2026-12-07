@@ -1,6 +1,5 @@
-# service.py - THE AIRCRAFT BRAIN (Classical Cost Evaluator)
+# optimizer.py - The Classical Cost Evaluator (formerly service.py)
 
-# Real flight data: Distance + Fuel cost
 ROUTES = {
     "Entebbe -> Nairobi -> London": {"distance": 6800, "fuel_cost": 8200},
     "Entebbe -> Addis -> London": {"distance": 6500, "fuel_cost": 7800},
@@ -8,19 +7,14 @@ ROUTES = {
     "Entebbe -> Doha -> London": {"distance": 7000, "fuel_cost": 8600},
 }
 
-def solve_aircraft(quantum_counts):
-    # quantum_counts = result from quantum computer
-    # Example: {'0001': 400, '0010': 300...} means how many times each route won
+def optimize_route(quantum_counts):
     print("Quantum counts:", quantum_counts)
 
-    # QAOA logic: In real QAOA, quantum finds lowest cost.
-    # Here we simulate the classical cost check that QAOA does.
     best_route = None
     best_score = 999999
 
     for route, data in ROUTES.items():
         # Cost function: distance + fuel. Lower is better.
-        # This is the QAOA Cost Hamiltonian in simple form
         cost = data["distance"] * 0.5 + data["fuel_cost"] * 0.5
         print(f"{route} -> Cost: {cost}")
         if cost < best_score:
